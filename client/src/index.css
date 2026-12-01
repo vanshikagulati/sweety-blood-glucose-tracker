@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #fff9fb 0%, #fdf2f6 50%, #f7f4ff 100%);
+    min-height: 100vh;
+    color: #0f172a;
+  }
+}
+
+@layer components {
+  .sweety-card {
+    @apply bg-white/95 backdrop-blur-sm border border-pink-100/90 rounded-2xl shadow-card;
+  }
+
+  .sweety-input {
+    @apply w-full rounded-xl border border-pink-200/80 bg-white px-3.5 py-2.5 text-sm text-sweety-navy placeholder:text-slate-400 transition focus:border-lavender-400 focus:outline-none focus:ring-4 focus:ring-lavender-100;
+  }
+
+  .sweety-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-lavender-600 to-lavender-500 px-4 py-2.5 text-sm font-semibold text-white shadow-soft transition hover:from-lavender-700 hover:to-lavender-600 focus:outline-none focus:ring-4 focus:ring-lavender-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .sweety-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-pink-200 bg-white px-4 py-2.5 text-sm font-semibold text-sweety-navy transition hover:border-lavender-300 hover:bg-lavender-50/60 focus:outline-none focus:ring-4 focus:ring-lavender-100 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+}
