@@ -1,154 +1,244 @@
-# Sweety — Blood Glucose Tracker
+# 🍬 Sweety – Blood Glucose Tracker
 
 > **A little care, one reading at a time.**
 
-Sweety is a full-stack healthcare SaaS web application for tracking daily blood glucose readings across meal slots, viewing daily/month-to-date/previous-month clinical summaries, and visualizing glucose trends.
+Sweety is a full-stack blood glucose tracking web application designed to help users record, monitor, and understand their daily blood glucose levels.
+
+The application allows users to manage glucose readings across four daily meal slots, visualize glucose trends, and access daily and monthly health summaries through a clean and intuitive dashboard.
 
 ---
 
-## Tech Stack
+## ✨ Features
 
-- **Frontend:** React.js, Vite, JavaScript, Tailwind CSS, React Router, Axios, Recharts, Lucide React
-- **Backend:** Node.js, Express.js, JWT Authentication (`jsonwebtoken`), `bcryptjs`, Helmet, CORS, Morgan
-- **Database:** PostgreSQL with Prisma ORM
-- **Testing:** Vitest, Supertest, React Testing Library, jsdom
+### 🔐 Authentication
+- User registration and login
+- Secure password hashing using bcrypt
+- JWT-based authentication
+- Protected application routes
+- Persistent user sessions
+
+### 📊 Blood Glucose Tracking
+- Record daily blood glucose readings
+- Four dedicated daily reading slots:
+  - Morning Fasting
+  - After Breakfast
+  - After Lunch
+  - After Dinner
+- Add, edit, view, and delete readings
+- Input validation and duplicate-slot prevention
+- User-specific reading management
+
+### 📈 Dashboard & Analytics
+- Daily glucose summaries
+- Highest and lowest glucose readings
+- Average glucose calculations
+- Daily glucose trend visualization
+- Monthly reading statistics
+
+### 📅 Reports
+- Daily health reports
+- Month-to-date reports
+- Previous calendar month reports
+- Reading statistics and daily data series
+
+### 🎨 User Interface
+- Modern dashboard design
+- Responsive layout
+- Interactive charts
+- Reusable React components
+- Clean navigation and user-friendly interface
 
 ---
 
-## Project Structure
+## 🛠️ Tech Stack
+
+| Category | Technology |
+|---|---|
+| Frontend | React.js, Vite |
+| Styling | Tailwind CSS |
+| Routing | React Router |
+| HTTP Client | Axios |
+| Charts | Recharts |
+| Icons | Lucide React |
+| Backend | Node.js, Express.js |
+| Authentication | JWT, bcryptjs |
+| Security | Helmet, CORS |
+| Database | PostgreSQL |
+| ORM | Prisma |
+| Testing | Vitest, Supertest |
+| UI Testing | React Testing Library |
+
+---
+
+## 📁 Project Structure
 
 ```text
 sweety/
-├── client/                     # React + Vite + Tailwind frontend
+│
+├── client/
 │   ├── src/
-│   │   ├── components/         # SweetyLogo, Sidebar, ReadingForm, Charts, Modals, SummaryCards
-│   │   ├── context/            # AuthContext (JWT session & user state)
-│   │   ├── pages/              # Login, Register, Dashboard, Reports, Profile
-│   │   ├── services/           # Axios client & API modules
-│   │   ├── tests/              # React Testing Library unit & integration tests
-│   │   └── utils/              # Slot metadata, date helpers, client-side validation
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── tests/
+│   │   └── utils/
 │   ├── index.html
 │   ├── package.json
-│   ├── tailwind.config.js
 │   └── vite.config.js
-├── server/                     # Node.js + Express + Prisma backend
+│
+├── server/
 │   ├── prisma/
-│   │   ├── migrations/         # PostgreSQL SQL migrations
-│   │   ├── schema.prisma       # User & Reading models + ReadingSlot enum
-│   │   └── seed.js             # Demo account + realistic multi-month seed data
+│   │   ├── migrations/
+│   │   ├── schema.prisma
+│   │   └── seed.js
 │   ├── src/
-│   │   ├── config/             # Environment & Prisma client singleton
-│   │   ├── controllers/        # authController, readingController, reportController
-│   │   ├── middleware/         # JWT authMiddleware & centralized errorHandler
-│   │   ├── routes/             # /api/auth, /api/readings, /api/reports
-│   │   ├── utils/              # Validation, date utilities, stats calculator
-│   │   ├── app.js              # Express app (exported for Supertest)
-│   │   └── server.js           # HTTP entry point
-│   ├── tests/                  # Vitest + Supertest API integration tests
-│   ├── .env.example
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── routes/
+│   │   ├── utils/
+│   │   ├── app.js
+│   │   └── server.js
+│   ├── tests/
 │   └── package.json
-├── .env.example                # Root environment reference
+│
+├── .env.example
 ├── .gitignore
-├── package.json                # Root convenience scripts
+├── package.json
+├── package-lock.json
 └── README.md
 ```
 
 ---
 
-## Prerequisites
+## ⚙️ Getting Started
 
-- **Node.js** v20+ (LTS) and **npm** v10+
-- **PostgreSQL** v15+ (local installation)
+Follow these instructions to run Sweety locally.
 
----
+### Prerequisites
 
-## Installation & Setup
+Make sure you have installed:
 
-### 1. Install Dependencies
+- Node.js v20 or later
+- npm v10 or later
+- PostgreSQL v15 or later
+- Git
 
-From the project root (`c:\sweety`):
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/vanshikagulati/sweety-blood-glucose-tracker.git
+```
+
+Navigate into the project:
+
+```bash
+cd sweety-blood-glucose-tracker
+```
+
+### 2. Install Dependencies
+
+Install root dependencies:
 
 ```bash
 npm install
-npm run install:all
 ```
 
-*(Or install manually in each folder: `cd server && npm install`, `cd client && npm install`.)*
+Install frontend and backend dependencies:
 
-### 2. Configure PostgreSQL
-
-1. Install PostgreSQL locally (e.g., via official PostgreSQL installer, `winget install PostgreSQL.PostgreSQL.17`, or Docker).
-2. Ensure the PostgreSQL service is running on port `5432`.
-3. Create the database:
-
-```sql
-CREATE DATABASE sweety;
+```bash
+npm run install:all
 ```
 
 ### 3. Configure Environment Variables
 
-Copy `.env.example` to `server/.env` (a default `server/.env` is pre-created for local development):
+Create a `.env` file inside the `server` directory using `server/.env.example` as a reference.
+
+Example configuration:
 
 ```env
 PORT=5000
 NODE_ENV=development
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/sweety?schema=public"
-JWT_SECRET="sweety_dev_super_secret_change_me_in_production_2026"
+
+DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/sweety?schema=public"
+
+JWT_SECRET="replace_with_a_long_random_secret"
 JWT_EXPIRES_IN="7d"
+
 CLIENT_URL="http://localhost:5173"
 ```
 
-Update the PostgreSQL username, password, host, or port in `DATABASE_URL` to match your local PostgreSQL credentials.
+Replace `YOUR_PASSWORD` with your PostgreSQL password.
 
-If your frontend runs against a non-proxied API URL, create `client/.env`:
+If the frontend needs a direct backend URL, configure `client/.env`:
 
 ```env
 VITE_API_URL="http://localhost:5000/api"
 ```
 
-*(By default, Vite proxies `/api` to `http://localhost:5000` in development.)*
+### 4. Create the Database
 
-### 4. Generate Prisma Client & Run Migrations
+Open PostgreSQL and create a database named:
+
+```sql
+CREATE DATABASE sweety;
+```
+
+### 5. Generate Prisma Client
+
+From the project root:
 
 ```bash
 npm run prisma:generate
+```
+
+### 6. Run Database Migrations
+
+```bash
 npm run prisma:migrate
 ```
 
-*(For applying existing migrations non-interactively: `npm --prefix server run prisma:migrate:deploy`.)*
+For applying existing migrations:
 
-### 5. Seed the Database
+```bash
+npm --prefix server run prisma:migrate:deploy
+```
+
+### 7. Seed Demo Data
 
 ```bash
 npm run prisma:seed
 ```
 
-This creates the demo user and realistic readings across the previous calendar month and current month:
+The seed script creates a demo account and sample glucose readings.
 
-- **Name:** `Sweety Demo`
-- **Email:** `demo@sweety.app`
-- **Password:** `Sweety@123`
+**Demo Account**
+
+| Field | Value |
+|---|---|
+| Name | Sweety Demo |
+| Email | demo@sweety.app |
+| Password | Sweety@123 |
 
 ---
 
-## Running the Application Locally
+## 🚀 Running the Application
 
-### Option A: Run Both Backend & Frontend Together
+Start both frontend and backend together:
 
 ```bash
 npm run dev
 ```
 
-- **Backend API:** `http://localhost:5000`
-- **Frontend App:** `http://localhost:5173`
+The application will be available at:
 
-### Option B: Run Individually
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend API | http://localhost:5000 |
 
-**Backend:**
-
-```bash
-npm run dev:server
-```
+### Run Services Individually
 
 **Frontend:**
 
@@ -156,7 +246,39 @@ npm run dev:server
 npm run dev:client
 ```
 
-### Production Build (Frontend)
+**Backend:**
+
+```bash
+npm run dev:server
+```
+
+---
+
+## 🧪 Testing
+
+Sweety includes automated frontend and backend tests.
+
+Run all tests:
+
+```bash
+npm test
+```
+
+Run backend tests:
+
+```bash
+npm run test:server
+```
+
+Run frontend tests:
+
+```bash
+npm run test:client
+```
+
+### Production Build
+
+Build the frontend:
 
 ```bash
 npm run build
@@ -164,86 +286,103 @@ npm run build
 
 ---
 
-## Running Automated Tests
+## 🔗 API Documentation
 
-Run all backend and frontend tests:
+All API routes are prefixed with `/api`.
 
-```bash
-npm test
-```
+### Authentication Routes
 
-Run individually:
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Login user |
+| POST | `/api/auth/logout` | Logout user |
+| GET | `/api/auth/me` | Get authenticated user |
 
-```bash
-npm run test:server
-npm run test:client
-```
+### Blood Glucose Reading Routes
 
----
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/readings` | Create a reading |
+| GET | `/api/readings` | Get readings |
+| GET | `/api/readings/:id` | Get a specific reading |
+| PUT | `/api/readings/:id` | Update a reading |
+| DELETE | `/api/readings/:id` | Delete a reading |
 
-## API Documentation
+### Reports Routes
 
-All protected endpoints require header:
-
-```text
-Authorization: Bearer <jwt_token>
-```
-
-### Authentication (`/api/auth`)
-
-| Method | Endpoint | Auth | Description |
-| --- | --- | --- | --- |
-| `POST` | `/api/auth/register` | Public | Register user (`name`, `email`, `password`) with `bcryptjs` hash and return JWT |
-| `POST` | `/api/auth/login` | Public | Authenticate user (`email`, `password`) and return JWT |
-| `POST` | `/api/auth/logout` | Public/Auth | Sign out / clear session |
-| `GET` | `/api/auth/me` | Protected | Return current authenticated user profile |
-
-### Readings (`/api/readings`)
-
-All endpoints enforce user ownership (`userId` isolation).
-
-| Method | Endpoint | Auth | Description |
-| --- | --- | --- | --- |
-| `POST` | `/api/readings` | Protected | Add a reading (`value`, `slot`, `readingDate`, optional `notes`) |
-| `GET` | `/api/readings` | Protected | List user readings (optional `date`, `startDate`, `endDate`, `slot`) |
-| `GET` | `/api/readings/:id` | Protected | Fetch single reading by ID (403 if owned by another user) |
-| `PUT` | `/api/readings/:id` | Protected | Update reading with full validation and slot/limit checks |
-| `DELETE` | `/api/readings/:id` | Protected | Delete reading owned by user |
-
-**Allowed Slots:**
-- `MORNING_FASTING` — Morning (fasting)
-- `AFTER_BREAKFAST` — After breakfast
-- `AFTER_LUNCH` — After lunch
-- `AFTER_DINNER` — After dinner
-
-**Validation Rules:**
-- Glucose value required, whole number only, minimum `40` mg/dl, maximum `600` mg/dl.
-- Maximum 1 reading per slot per day and 4 readings per day.
-- Future dates (`readingDate > today`) are rejected.
-
-### Reports (`/api/reports`)
-
-| Method | Endpoint | Auth | Description |
-| --- | --- | --- | --- |
-| `GET` | `/api/reports/daily?date=YYYY-MM-DD` | Protected | Highest, lowest, 1-decimal average, count, and slot readings for date |
-| `GET` | `/api/reports/month-to-date?date=YYYY-MM-DD` | Protected | Stats and daily series from 1st of month through selected date |
-| `GET` | `/api/reports/monthly?date=YYYY-MM-DD` | Protected | Stats and daily series for entire previous calendar month (or `?month=YYYY-MM`) |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/reports/daily` | Daily report |
+| GET | `/api/reports/month-to-date` | Current month report |
+| GET | `/api/reports/monthly` | Previous month report |
 
 ---
 
-## Project Assumptions
+## 📋 Application Validation Rules
 
-1. **Units:** Blood glucose values are recorded and validated in `mg/dl` (whole integers between `40` and `600`).
-2. **Calendar Dates:** Readings are stored by calendar date (`DATE` column in PostgreSQL) without time-of-day shifts, ensuring consistent behavior across timezones.
-3. **JWT Transport:** JWT tokens are issued on login/register and sent via `Authorization: Bearer <token>` headers, stored in browser `localStorage` for SPA persistence.
-4. **Target Range Visuals:** The chart target band highlights `70–140 mg/dl` as a general reference zone; individual clinical targets may vary by patient care plan.
+- Glucose values must be whole numbers.
+- Minimum accepted value: 40 mg/dL.
+- Maximum accepted value: 600 mg/dL.
+- Maximum one reading per daily slot.
+- Maximum four readings per day.
+- Future reading dates are not allowed.
+- Users can only access their own readings.
+
+### Supported Reading Slots
+
+| Slot | Description |
+|---|---|
+| MORNING_FASTING | Morning fasting |
+| AFTER_BREAKFAST | After breakfast |
+| AFTER_LUNCH | After lunch |
+| AFTER_DINNER | After dinner |
 
 ---
 
-## Future Improvements
+## 🔮 Future Improvements
 
-- CSV / PDF clinician export for monthly glucose logs.
-- Optional `mmol/L` unit toggle with automatic conversion.
-- Medication, insulin dosage, and carbohydrate intake tags per meal slot.
-- Customizable personal target glucose thresholds and A1C estimation.
-- Email reminders or Web Push notifications for missed daily meal slots.
+- Export glucose reports as PDF and CSV.
+- Add mmol/L unit conversion.
+- Medication and insulin tracking.
+- Carbohydrate intake tracking.
+- Personalized glucose target ranges.
+- Email and push notifications.
+- Additional health analytics.
+
+---
+
+## 🔒 Security & Privacy
+
+- Passwords are hashed using bcrypt.
+- Authentication uses JWT.
+- Protected routes restrict unauthorized access.
+- User-specific data ownership is enforced.
+- Helmet and CORS are used for backend security configuration.
+- Environment variables are used for sensitive configuration.
+
+Never commit actual `.env` files, database credentials, or production secrets to GitHub.
+
+---
+
+## 👩‍💻 Author
+
+**Vanshika**
+
+GitHub: [@vanshikagulati](https://github.com/vanshikagulati)
+
+Project: [Sweety – Blood Glucose Tracker](https://github.com/vanshikagulati/sweety-blood-glucose-tracker)
+
+---
+
+## ❤️ About Sweety
+
+Sweety is built around one simple idea:
+
+**Taking care of your health starts with understanding it.**
+
+A little care, one reading at a time.
+
+---
+
+*Note: Sweety is a health-tracking application and is not intended to replace professional medical advice, diagnosis, or treatment.*
